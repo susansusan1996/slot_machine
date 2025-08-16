@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <title>拉霸機遊戲</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: #ffefd5;
+      }
+      h1 {
+        margin-top: 30px;
+      }
+
+      h2 {
+        margin-top: 60px;
+      }
+      .slot {
+        font-size: 50px;
+        margin: 20px;
+      }
+      .btn {
+        padding: 10px 20px;
+        font-size: 20px;
+        background: #ff6347;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 8px;
+      }
+      .btn:hover {
+        background: #ff4500;
+      }
+      .message {
+        font-size: 24px;
+        margin-top: 15px;
+      }
+      table {
+        margin: 20px auto;
+        border-collapse: collapse;
+        width: 70%;
+      }
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 8px;
+      }
+      th {
+        background: #ffe4b5;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🎰 Flask 拉霸機 🎰</h1>
+    <form method="post">
+      <div class="slot">
+        {% if result %} {{ result[0] }} {{ result[1] }} {{ result[2] }} {% else
+        %} ⬜ ⬜ ⬜ {% endif %}
+      </div>
+      <button type="submit" class="btn">拉一下！</button>
+    </form>
+
+    {% if message %}
+    <div class="message">{{ message }}</div>
+    {% endif %} {% if records %}
+    <h2>最近 5 筆遊戲紀錄</h2>
+    <table>
+      <tr>
+        <th>結果</th>
+        <th>訊息</th>
+        <th>時間</th>
+      </tr>
+      {% for r in records %}
+      <tr>
+        <td>{{ r[0] }}</td>
+        <td>{{ r[1] }}</td>
+        <td>{{ r[2] }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% endif %}
+  </body>
+</html>
